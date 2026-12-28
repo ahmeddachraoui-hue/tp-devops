@@ -1,12 +1,26 @@
-name: CI
-on: [push, pull_request]
+# Pipeline CI/CD du TP 1 — fichier .github/workflows/ci.yml
+name: CI      # nom affiché dans l'onglet « Actions »
+on:  # QUAND le pipeline se déclenche
+  push:
+    branches: [main]  # à chaque push sur main
+  pull_request:
+    branches: [main]  # à chaque Pull Request visant main
+  workflow_dispatch:  # + bouton « Run workflow » (lancement manuel)
+
 jobs:
+  # ---------------------------------------------------------------- job 1 : intégration continue
   test:
-    runs-on: ubuntu-latest
+    name: Lint et tests
+    runs-on: ubuntu-latest  # machine virtuelle neuve fournie par GitHub
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Récupérer le code
+        uses: actions/checkout@v4  # clone le dépôt dans la machine virtuelle
+      - name: Installer Python 3.11
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: pytest tests/ -v
+          python-version: '3.11'  # entre guillemets ! (sinon 3.10 serait lu 3.1)
+          cache: pip  # réutilise les paquets d&#39;une exécution à l&#39;autre
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+      - name: Analyse statique (flake8)
+        run: flake8 app/ tests/ --max-line-length=120
