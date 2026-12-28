@@ -1,6 +1,6 @@
 """Règles métier pures (sans base ni réseau) : idéales pour des tests unitaires rapides."""
 TAUX_TVA = 0.19  # taux de TVA normal appliqué dans le TP
-
+#new comment
 
 def calculer_tva(montant_ht: float, taux: float = TAUX_TVA) -> float:
     """Renvoie le montant de TVA, arrondi au centime. Exemple : calculer_tva(100) -> 19.0"""
