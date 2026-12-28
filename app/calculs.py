@@ -1,11 +1,10 @@
 """Règles métier pures (sans base ni réseau) : idéales pour des tests unitaires rapides."""
 TAUX_TVA = 0.19  # taux de TVA normal appliqué dans le TP
-#dskdsj
 
 
 def calculer_tva(montant_ht: float, taux: float = TAUX_TVA) -> float:
     """Renvoie le montant de TVA, arrondi au centime. Exemple : calculer_tva(100) -> 19.0"""
-    if montant_ht < 0:
+    if montant_ht < 0:  #new comment
         raise ValueError("Le montant HT ne peut pas être négatif")
     return round(montant_ht * taux, 2)
 
